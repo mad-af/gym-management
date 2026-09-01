@@ -70,6 +70,25 @@ test('users can logout', function () {
     $response->assertRedirect(route('home'));
 });
 
+test('validation errors are translated instead of showing raw keys', function () {
+    app()->setLocale('id');
+
+    $response = $this->post(route('login.store'), [
+        'email' => '',
+        'password' => '',
+    ]);
+
+    $errors = $response->getSession()->get('errors')->getBag('default');
+
+    expect($errors->first('email'))
+        ->not->toBe('validation.required')
+        ->toBe('Email wajib diisi.');
+
+    expect($errors->first('password'))
+        ->not->toBe('validation.required')
+        ->toBe('Kata Sandi wajib diisi.');
+});
+
 test('users are rate limited', function () {
     $user = User::factory()->create();
 
