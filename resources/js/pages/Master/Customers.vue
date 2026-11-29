@@ -377,7 +377,7 @@ const columns = ref<Column[]>([
     {
         key: 'active_package',
         label: 'Paket Aktif',
-        class: 'min-w-[140px] max-w-[200px] break-words',
+        class: 'min-w-[140px] max-w-[200px] whitespace-normal break-words',
     },
     { key: 'actions', label: 'Aksi', type: 'action', class: 'w-[120px]' },
 ]);
